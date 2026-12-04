@@ -1,0 +1,22 @@
+LA GALIGO — LOCAL ARCHIVAL IMAGES
+==================================
+
+Place local image files in this folder:
+
+    public/images/
+
+Then reference one from any entry in src/data/stories.json:
+
+    "imageUrl": "/images/filename.jpg"
+
+The narrative card will show that image in a monochrome archival frame
+(grayscale + slight contrast) at the top of the dossier. Entries without
+an imageUrl simply show the compact Lontara crest banner instead — no
+code changes needed.
+
+Notes:
+- File names are served as-is, e.g. public/images/sulawesi.jpg
+  becomes /images/sulawesi.jpg in the browser.
+- Images are bundled/served locally; no external hosting or API is used.
+- After adding images, rebuild (npm run build) for production, or just
+  refresh in dev — files in public/ are served directly.

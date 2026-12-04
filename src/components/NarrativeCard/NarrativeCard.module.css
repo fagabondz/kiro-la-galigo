@@ -1,0 +1,516 @@
+/* NarrativeCard — publication-grade haunted archival manuscript.
+   Mobile: bottom sheet (upper map stays visible).
+   Wide (>=48rem): right side dossier (zoomed target stays visible left).
+   Relative units only; 1px/2px are hairline borders/outlines, not layout. */
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(7%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dossierIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(9%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  /* Transparent backdrop — map remains visible behind the card */
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* ── Card shell (mobile bottom sheet by default) ─────────────────── */
+
+.card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  max-width: 100vw;
+  max-height: 66dvh;
+  box-sizing: border-box;
+  overflow-x: hidden;
+
+  /* Obsidian glassmorphism */
+  background-color: rgba(4, 4, 5, 0.84);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(236, 231, 219, 0.22);
+  border-bottom: none;
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: 0 -1.2em 3.5em rgba(0, 0, 0, 0.6);
+
+  animation: sheetUp 420ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  pointer-events: auto;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Two-column layout: scrollable narrative + pinned visual ─────── */
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.visualPane {
+  order: -1;
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Wide viewport: side dossier docked right, two-column grid ───── */
+
+@media (min-width: 48rem) {
+  .card {
+    left: auto;
+    bottom: auto;
+    top: 50%;
+    right: clamp(1rem, 2vw, 2rem);
+    transform: translateY(-50%);
+    width: min(56vw, 52rem);
+    max-width: min(56vw, 52rem);
+    height: 82dvh;
+    max-height: 82dvh;
+    border: 1px solid rgba(236, 231, 219, 0.22);
+    border-radius: 0.25rem;
+    box-shadow: 0 1.5em 4em rgba(0, 0, 0, 0.6);
+    animation: dossierIn 480ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+
+  .visualPane {
+    order: 0;
+    border-left: 1px solid rgba(236, 231, 219, 0.14);
+    display: flex;
+  }
+
+  .visualPane .crest,
+  .visualPane .visualFrame {
+    flex: 1 1 auto;
+    height: 100%;
+    margin: 0;
+    border: none;
+  }
+
+  .visualPane .crest {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.2em;
+  }
+
+  .visualPane .visualFrame {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .visualPane .visualImage {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    max-height: none;
+    border: none;
+  }
+}
+
+/* ── Archival crest (no imageUrl yet) ────────────────────────────── */
+
+.crest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-bottom: 1.1em;
+  padding: 0.75em 1em;
+  border: 1px solid rgba(236, 231, 219, 0.18);
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(236, 231, 219, 0.07), transparent 72%),
+    #070708;
+}
+
+.crestDiamond {
+  flex: 0 0 auto;
+  width: 0.65em;
+  height: 0.65em;
+  transform: rotate(45deg);
+  border: 1px solid #a49e90;
+  background: rgba(236, 231, 219, 0.08);
+}
+
+.crestText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+  text-align: center;
+  min-width: 0;
+}
+
+.crestContinent {
+  font-size: clamp(0.62rem, 1.1vw, 0.72rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a49e90;
+}
+
+.crestCoords {
+  font-family: var(--font-mono, monospace);
+  font-size: clamp(0.72rem, 1.3vw, 0.82rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: #ece7db;
+}
+
+/* ── Archival image (imageUrl provided) ──────────────────────────── */
+
+.visualFrame {
+  margin: 0 0 1.1em;
+}
+
+.visualImage {
+  width: 100%;
+  max-height: 24dvh;
+  object-fit: cover;
+  border: 1px solid rgba(236, 231, 219, 0.25);
+  filter: grayscale(1) contrast(1.05);
+}
+
+.visualCaption {
+  margin-top: 0.5em;
+  font-size: clamp(0.65rem, 1.2vw, 0.75rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8d877b;
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+
+.header {
+  padding: 0 0 1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  overflow-x: hidden;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.badge {
+  font-size: clamp(0.62rem, 1.1vw, 0.72rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d8d8d8;
+  border: 1px solid #555;
+  border-radius: 0.15rem;
+  padding: 0.3em 0.8em;
+  white-space: nowrap;
+}
+
+.locationName {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(1.45rem, 3.4vw, 2.1rem);
+  font-weight: 600;
+  color: #f2ecdf;
+  letter-spacing: 0.02em;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.subtitle {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-style: italic;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  color: #b8b2a4;
+  line-height: 1.4;
+}
+
+.coordinates {
+  margin: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: clamp(0.7rem, 1.3vw, 0.82rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+  color: #9a9a9a;
+}
+
+/* ── Body (scrollable) ───────────────────────────────────────────── */
+
+.body {
+  padding: clamp(1.1rem, 3vh, 1.6rem) clamp(1.25rem, 4vw, 2rem) 1.1em;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Primary myth narrative with editorial drop-cap. */
+.storyText {
+  margin: 0;
+  font-size: clamp(0.94rem, 1.6vw, 1.06rem);
+  color: #e2ddd2;
+  line-height: 1.78;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  /* Honor authored paragraph breaks without altering textContent. */
+  white-space: pre-line;
+}
+
+.storyText::first-letter {
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 3.1em;
+  font-weight: 600;
+  float: left;
+  line-height: 0.82;
+  padding-right: 0.14em;
+  padding-top: 0.06em;
+  color: #f5f1e6;
+}
+
+/* Extended-lore paragraphs (no drop-cap). */
+.loreText {
+  margin: 0;
+  font-size: clamp(0.88rem, 1.5vw, 0.98rem);
+  color: #cfc9ba;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  white-space: pre-line;
+}
+
+.body::-webkit-scrollbar {
+  width: 0.3em;
+}
+
+.body::-webkit-scrollbar-track {
+  background: #111;
+}
+
+.body::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 0.15rem;
+}
+
+.dossierDivider {
+  margin-top: 1.3em;
+}
+
+/* ── Dossier sections ────────────────────────────────────────────── */
+
+.dossier {
+  margin-top: 1.1em;
+  padding-top: 1.1em;
+  border-top: 1px solid rgba(236, 231, 219, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.8em;
+  margin: 0;
+}
+
+.metaItem {
+  border: 1px solid rgba(236, 231, 219, 0.14);
+  padding: 0.7em 0.9em;
+}
+
+.metaItem dt {
+  font-size: clamp(0.62rem, 1.1vw, 0.7rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8d877b;
+  margin-bottom: 0.4em;
+}
+
+.metaItem dd {
+  margin: 0;
+  color: #e6e0d2;
+  font-size: clamp(0.82rem, 1.5vw, 0.92rem);
+  line-height: 1.5;
+}
+
+.sectionTitle {
+  margin: 0 0 0.55em;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ece7db;
+}
+
+.omen {
+  margin: 0;
+  border-left: 2px solid rgba(236, 231, 219, 0.4);
+  padding-left: 1em;
+}
+
+.omenText {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-style: italic;
+  color: #cfc9ba;
+  line-height: 1.65;
+}
+
+.extended {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+}
+
+/* ── Footer: visited step navigation + actions ───────────────────── */
+
+.footer {
+  padding: 1em clamp(1.25rem, 4vw, 2rem) clamp(1.1rem, 2.5vh, 1.5rem);
+  border-top: 1px solid rgba(236, 231, 219, 0.12);
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+}
+
+.stepNav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.stepButton {
+  padding: 0.55em 1em;
+  background-color: transparent;
+  color: #e0e0e0;
+  border: 1px solid #555;
+  border-radius: 0.15rem;
+  font-size: clamp(0.7rem, 1.2vw, 0.8rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+.stepButton:hover:not(:disabled) {
+  background-color: #1a1a1a;
+  border-color: #aaa;
+  color: #fff;
+}
+
+.stepButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.position {
+  font-family: var(--font-mono, monospace);
+  font-size: clamp(0.7rem, 1.2vw, 0.8rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: #9a958a;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75em;
+  margin-left: auto;
+}
+
+.exploreAgainButton,
+.inspectButton {
+  padding: 0.65em 1.6em;
+  min-width: 8em;
+  box-sizing: border-box;
+  border-radius: 0.15rem;
+  font-size: clamp(0.75rem, 1.3vw, 0.875rem);
+  font-family: inherit;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+/* Primary — inverted monochrome for prominence */
+.exploreAgainButton {
+  background-color: #f0f0f0;
+  color: #0a0a0a;
+  border: 1px solid #f0f0f0;
+  font-weight: 600;
+}
+
+.exploreAgainButton:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Secondary — quiet outline */
+.inspectButton {
+  background-color: transparent;
+  color: #e0e0e0;
+  border: 1px solid #555;
+}
+
+.inspectButton:hover {
+  background-color: #1a1a1a;
+  border-color: #aaa;
+  color: #fff;
+}
+
+.exploreAgainButton:focus-visible,
+.inspectButton:focus-visible,
+.stepButton:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.exploreAgainButton:active {
+  background-color: #d8d8d8;
+}
+
+.inspectButton:active,
+.stepButton:active:not(:disabled) {
+  background-color: #222;
+}

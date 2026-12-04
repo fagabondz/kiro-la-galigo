@@ -1,0 +1,316 @@
+/* WorldMap — monochrome dark cartographic theme, Kiroween arcane atlas */
+
+.container {
+  width: 100%;
+  height: 100%;
+  background-color: #020203;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ocean / sphere background — abyssal */
+.sphere {
+  fill: #020203;
+}
+
+/* Radial vignette depth overlay */
+.vignette {
+  pointer-events: none;
+}
+
+/* Land: abyssal obsidian fill + pale spectral coastal outline */
+.land {
+  fill: #131312;
+  stroke: rgba(236, 231, 219, 0.78);
+  stroke-width: 0.6px;
+  stroke-linejoin: round;
+}
+
+/* Graticule (latitude/longitude grid lines) */
+.graticule {
+  fill: none;
+  stroke: #232323;
+  stroke-width: 0.4px;
+  stroke-opacity: 0.8;
+}
+
+/* Equator — brighter dashed arcane meridian */
+.equator {
+  fill: none;
+  stroke: #6e6e6e;
+  stroke-width: 0.7px;
+  stroke-dasharray: 6 4;
+  stroke-opacity: 0.9;
+}
+
+/* Tropics of Cancer/Capricorn — faint dashed parallels */
+.tropics {
+  fill: none;
+  stroke: #3f3f3f;
+  stroke-width: 0.6px;
+  stroke-dasharray: 2 4;
+  stroke-opacity: 0.9;
+}
+
+.voyageOverlay {
+  pointer-events: none;
+}
+
+/* Thin faint lines connecting visited locations */
+.voyageLine {
+  fill: none;
+  stroke: #f5f5f5;
+  stroke-width: 1px;
+  stroke-opacity: 0.22;
+}
+
+/* Glowing white trajectory arc, marching toward the target */
+.trajectory {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-dasharray: 7 5;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+  animation: trailMarch 0.9s linear infinite;
+}
+
+@keyframes trailMarch {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hopDot {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 1px;
+}
+
+.hopTarget {
+  fill: #ffffff;
+  stroke: none;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95));
+}
+
+/* ── Beacons ─────────────────────────────────────────────────── */
+
+.beacons {
+  pointer-events: none;
+}
+
+.beacon {
+  pointer-events: none;
+}
+
+.beaconInteractive {
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+
+.beaconHit {
+  fill: transparent;
+  stroke: none;
+}
+
+.beaconCore {
+  fill: #ffffff;
+  stroke: #0a0a0a;
+  stroke-width: 1px;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+}
+
+.beaconVisited .beaconCore {
+  fill: #6a6a6a;
+  filter: none;
+  opacity: 0.6;
+}
+
+.beaconSelected .beaconCore {
+  fill: #ffffff;
+  opacity: 1;
+}
+
+/* Sonar pulse ring for unvisited nodes */
+.beaconPulse {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1px;
+  opacity: 0.8;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beaconPulse 2.4s ease-out infinite;
+}
+
+@keyframes beaconPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Sharp target-lock ring during the 1 s lock pause */
+.beaconLock {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.4px;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lockPulse 0.5s ease-out infinite alternate;
+}
+
+@keyframes lockPulse {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0.35;
+  }
+}
+
+.beaconInteractive:focus-visible {
+  outline: none;
+}
+
+.beaconInteractive:focus-visible .beaconCore {
+  stroke: #ffffff;
+  stroke-width: 2px;
+}
+
+/* ── Ember / sigil horror nodes ────────────────────────────────── */
+
+.beaconSigil {
+  fill: rgba(236, 231, 219, 0.06);
+  stroke: rgba(236, 231, 219, 0.55);
+  stroke-width: 0.7px;
+  pointer-events: none;
+}
+
+.beacon:hover .beaconSigil,
+.beacon:focus-visible .beaconSigil {
+  stroke: #ffffff;
+  fill: rgba(255, 255, 255, 0.14);
+}
+
+.beacon:hover .beaconCore {
+  fill: #ffffff;
+}
+
+/* Erratic haunted flicker for the dot ignited by the scan. */
+.beaconFlicker {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.2px;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: emberFlicker 0.28s steps(2, end) infinite;
+}
+
+@keyframes emberFlicker {
+  0% {
+    transform: scale(0.7);
+    opacity: 1;
+  }
+  35% {
+    transform: scale(1.5);
+    opacity: 0.25;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.beaconScanning .beaconCore {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 1));
+}
+
+.beaconScanning .beaconSigil {
+  stroke: #ffffff;
+  animation: emberFlicker 0.28s steps(2, end) infinite;
+}
+
+/* Spectral shockwave rings on target lock. */
+.shockwave,
+.shockwaveDelayed {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.3px;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shockwaveExpand 1s ease-out infinite;
+}
+
+@keyframes shockwaveExpand {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+/* Crosshair reticle framing the locked ember. */
+.reticle line {
+  stroke: #ffffff;
+  stroke-width: 1.1px;
+  stroke-linecap: round;
+}
+
+.reticleRing {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 0.8px;
+  stroke-dasharray: 3 3;
+  animation: reticleSpin 7s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes reticleSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Region name revealed on hover / while scanning. */
+.beaconLabel {
+  fill: #ece7db;
+  stroke: none;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.85);
+  stroke-width: 3px;
+  pointer-events: none;
+}

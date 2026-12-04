@@ -1,0 +1,437 @@
+{
+  "pbtResults": {
+    "2.3 Write property test for Story schema round-trip integrity": {
+      "status": "passed",
+      "lastRunTimestamp": 1796396458471
+    }
+  },
+  "executionHistory": {
+    "1. Scaffold project structure and shared TypeScript types": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392119410
+      },
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392141480
+      },
+      {
+        "executionId": "5a30ae1e-6849-4896-8f8d-cb39a054988f",
+        "chatSessionId": "sess_edb22ef0-99c9-45d2-9ffc-7748e45cb3ec",
+        "timestamp": 1796394084246
+      },
+      {
+        "executionId": "5a30ae1e-6849-4896-8f8d-cb39a054988f",
+        "chatSessionId": "sess_edb22ef0-99c9-45d2-9ffc-7748e45cb3ec",
+        "timestamp": 1796394411417
+      }
+    ],
+    "2.1 Author `src/data/stories.json` with at least 25 entries covering Africa, Asia, Europe, North America, South America, Oceania, and Nusantara/Sulawesi (minimum 3 Nusantara entries). Each entry must include `id`, `locationName`, `continent`, `coordinates`, and `storyText`.": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392122629
+      },
+      {
+        "executionId": "5930aa7c-b1b8-4a96-84a5-c071c7465394",
+        "chatSessionId": "sess_23ad348e-a99f-4360-92aa-61af861ae47a",
+        "timestamp": 1796395716862
+      },
+      {
+        "executionId": "5930aa7c-b1b8-4a96-84a5-c071c7465394",
+        "chatSessionId": "sess_23ad348e-a99f-4360-92aa-61af861ae47a",
+        "timestamp": 1796396098015
+      }
+    ],
+    "2.2 Implement `src/data/stories.ts`: define Zod `CoordinateSchema`, `StorySchema`, and `StoriesSchema` (min 25); import `stories.json`, run `StoriesSchema.parse()`, and re-export a typed `Story[]` array. If validation fails, throw with a descriptive error message.": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392125975
+      },
+      {
+        "executionId": "5930aa7c-b1b8-4a96-84a5-c071c7465394",
+        "chatSessionId": "sess_23ad348e-a99f-4360-92aa-61af861ae47a",
+        "timestamp": 1796396105128
+      },
+      {
+        "executionId": "5930aa7c-b1b8-4a96-84a5-c071c7465394",
+        "chatSessionId": "sess_23ad348e-a99f-4360-92aa-61af861ae47a",
+        "timestamp": 1796396243065
+      }
+    ],
+    "3.1 Implement `selectNextDestination` in `src/utils/roaming.ts`": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392127995
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397092134
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397119121
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397255348
+      }
+    ],
+    "3.2 Implement `buildRoamFrames` in `src/utils/roaming.ts`": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392128523
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397094348
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397265607
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397484736
+      }
+    ],
+    "4. Checkpoint — verify data layer and roaming logic": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392128949
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397094982
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397494250
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397589044
+      }
+    ],
+    "5.1 Implement `src/hooks/useVisitedTracker.ts`": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392129354
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397096396
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397596723
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397741115
+      }
+    ],
+    "6.1 Implement `src/hooks/useRoaming.ts`": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392130093
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397097132
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397749808
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397884465
+      }
+    ],
+    "7.1 Implement `src/components/WorldMap/WorldMap.tsx` and `WorldMap.module.css`": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392130441
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397098976
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397893049
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398208089
+      }
+    ],
+    "8.1 Implement `src/components/LontaraAccents/LontaraAccents.tsx` and its CSS module": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392130811
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397099699
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398217779
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398385356
+      }
+    ],
+    "8.2 Implement `src/components/ExploreButton/ExploreButton.tsx` and its CSS module": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392131811
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397100960
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398227343
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398394312
+      }
+    ],
+    "9.1 Implement `src/components/NarrativeCard/NarrativeCard.tsx` and `NarrativeCard.module.css`": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392132190
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397102018
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398403373
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398565577
+      }
+    ],
+    "10. Implement global styles and design tokens": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392132560
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397102821
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398410700
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398573956
+      }
+    ],
+    "11.1 Implement `src/App.tsx` with the five-phase state machine (`landing → roaming → paused → reading`)": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392132996
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397103660
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398581235
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398790268
+      }
+    ],
+    "12. Implement `src/main.tsx` and `index.html`": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392133413
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397104349
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398803432
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398886555
+      }
+    ],
+    "13. Final checkpoint — full test suite and build verification": [
+      {
+        "executionId": "32c42ff9-454f-4cec-8f39-301d275d4784",
+        "chatSessionId": "sess_c70e18dc-e0f3-41d1-9a71-9bfc7810b70f",
+        "timestamp": 1796392133960
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397104875
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398899059
+      },
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796399523463
+      }
+    ],
+    "2. Implement the story data layer": [
+      {
+        "executionId": "5930aa7c-b1b8-4a96-84a5-c071c7465394",
+        "chatSessionId": "sess_23ad348e-a99f-4360-92aa-61af861ae47a",
+        "timestamp": 1796395707677
+      },
+      {
+        "executionId": "5930aa7c-b1b8-4a96-84a5-c071c7465394",
+        "chatSessionId": "sess_23ad348e-a99f-4360-92aa-61af861ae47a",
+        "timestamp": 1796396246215
+      }
+    ],
+    "2.3 Write property test for Story schema round-trip integrity": [
+      {
+        "executionId": "fb371bf0-4ebc-4cfa-9425-fd83c66e1e17",
+        "chatSessionId": "sess_6d0571f2-8b56-4143-bb5d-f88a323f164d",
+        "timestamp": 1796396316844
+      },
+      {
+        "executionId": "fb371bf0-4ebc-4cfa-9425-fd83c66e1e17",
+        "chatSessionId": "sess_6d0571f2-8b56-4143-bb5d-f88a323f164d",
+        "timestamp": 1796396485809
+      }
+    ],
+    "2.4 Write property test for whitespace and empty text rejection": [
+      {
+        "executionId": "62e908fe-0938-412d-adc6-a7c79b1aa043",
+        "chatSessionId": "sess_d53f3a15-a1d3-4732-a34f-94a18eb8df1a",
+        "timestamp": 1796396645640
+      },
+      {
+        "executionId": "62e908fe-0938-412d-adc6-a7c79b1aa043",
+        "chatSessionId": "sess_d53f3a15-a1d3-4732-a34f-94a18eb8df1a",
+        "timestamp": 1796396860203
+      }
+    ],
+    "3. Implement the coordinate roaming engine": [
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397487290
+      }
+    ],
+    "5. Implement the `useVisitedTracker` hook": [
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397742876
+      }
+    ],
+    "6. Implement the `useRoaming` hook": [
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796397885881
+      }
+    ],
+    "7. Implement the `<WorldMap>` component": [
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398209018
+      }
+    ],
+    "8. Implement `<LontaraAccents>` and `<ExploreButton>` components": [
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398395132
+      }
+    ],
+    "9. Implement the `<NarrativeCard>` component (lazy-loaded)": [
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398566021
+      }
+    ],
+    "11. Implement `App.tsx` — state machine and wiring": [
+      {
+        "executionId": "bf3aa866-c591-4560-b06e-48ead7f2c011",
+        "chatSessionId": "sess_0eda5d7e-6196-49bd-96e3-4e0ad9361e65",
+        "timestamp": 1796398791414
+      }
+    ]
+  }
+}

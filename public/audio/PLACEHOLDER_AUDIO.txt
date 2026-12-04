@@ -1,0 +1,34 @@
+LA GALIGO — AMBIENT AUDIO PLACEHOLDER
+=====================================
+
+Drop your custom horror-ambient track here:
+
+    public/audio/mystic-ambient.mp3
+
+Full path after placing the file:
+
+    /audio/mystic-ambient.mp3   (served from public/audio/mystic-ambient.mp3)
+
+What happens automatically
+---------------------------
+1. On page load, La Galigo attempts to play /audio/mystic-ambient.mp3
+   (looped, with a smooth fade-in).
+2. If the browser blocks autoplay, the track starts seamlessly on the
+   very first click, tap, or keypress anywhere on the page.
+3. Until a real mp3 is present — or if it fails to load — a built-in
+   zero-dependency Web Audio synthesizer takes over immediately: a dark
+   low drone with slow eerie wind, generated locally in the browser.
+   No downloads, no external APIs, works fully offline.
+4. Use the floating "AMBIENT AUDIO: ON / OFF" toggle in the corner HUD
+   to silence or resume the ambience at any time.
+
+Manual editing tips
+-------------------
+- File name must be exactly: mystic-ambient.mp3
+- Keep the track loop-friendly (fade its ends) for a seamless loop.
+- A quiet, slow track works best under reading; the player fades to a
+  low background volume automatically.
+- After adding the file, rebuild (npm run build) for production, or
+  just refresh in dev — files in public/ are served as-is.
+
+This placeholder file is safe to keep or delete once the mp3 is added.

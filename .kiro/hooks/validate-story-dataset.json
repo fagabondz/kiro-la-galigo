@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate Story Dataset",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "command",
+        "command": "node -e \"const fs=require('fs');const p=['src/data/stories.json','public/data/stories.json','src/stories.json'].find(fs.existsSync);if(!p)process.exit(0);const d=JSON.parse(fs.readFileSync(p,'utf8'));const ids=new Set();d.forEach((s,i)=>{if(ids.has(s.id))throw Error('Duplicate id: '+s.id);ids.add(s.id);if(typeof s.lat!=='number'||s.lat<-90||s.lat>90||typeof s.lng!=='number'||s.lng<-180||s.lng>180)throw Error('Invalid coords at '+i)});console.log('Validated '+d.length+' stories OK')\""
+      },
+      "description": "Automatically validates stories.json syntax, unique story IDs, and valid latitude/longitude bounds whenever the dataset is saved.",
+      "matcher": "stories\\.json$",
+      "enabled": true
+    }
+  ]
+}

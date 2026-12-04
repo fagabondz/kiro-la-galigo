@@ -1,0 +1,151 @@
+/* VoyageLog — compact discovered-regions drawer, glassmorphic obsidian */
+
+@keyframes logSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(12%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+
+  width: min(78vw, 19rem);
+  box-sizing: border-box;
+  padding: clamp(3.5rem, 10vh, 5rem) clamp(1rem, 2.5vw, 1.5rem) 1.25rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+
+  background: rgba(8, 8, 8, 0.84);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+
+  animation: logSlideIn 280ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'title close'
+    'count close';
+  align-items: center;
+  column-gap: 0.75em;
+}
+
+.title {
+  grid-area: title;
+  margin: 0;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f0f0f0;
+}
+
+.count {
+  grid-area: count;
+  font-family: var(--font-mono, monospace);
+  font-size: clamp(0.7rem, 1.4vw, 0.78rem);
+  letter-spacing: 0.1em;
+  color: #8a8a8a;
+}
+
+.close {
+  grid-area: close;
+  padding: 0.4em 0.7em;
+  color: #bdbdbd;
+  border: 1px solid #444;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.close:hover {
+  border-color: #d8d8d8;
+  color: #fff;
+}
+
+.empty {
+  margin: 0.5em 0 0;
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+  line-height: 1.6;
+  color: #8a8a8a;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  border-bottom: 1px solid #222;
+}
+
+.item:first-child {
+  border-top: 1px solid #222;
+}
+
+.entry {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8em;
+  padding: 0.65em 0.4em;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: inherit;
+}
+
+.entry:disabled {
+  cursor: default;
+}
+
+.entry:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.index {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  color: #5a5a5a;
+  flex-shrink: 0;
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  min-width: 0;
+}
+
+.name {
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+  color: #e0e0e0;
+  overflow-wrap: break-word;
+}
+
+.continent {
+  font-size: clamp(0.65rem, 1.2vw, 0.72rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #777;
+}
